@@ -1,0 +1,84 @@
+<html>
+<head>
+    <title>Login to Website</title>
+</head>
+
+<body text="black" bgcolor="gray">
+
+<h1 align="center"><b><i>Create Account</i></b></h1>
+
+<form action="/home/matlab/success.html" method="get">
+    <table align="center" cellpadding="20" cellspacing="0">
+
+        <tr>
+            <td>First Name</td>
+            <td><input type="text" placeholder="Enter your first name"></td>
+
+            <td>Last Name</td>
+            <td><input type="text" placeholder="Enter your last name"></td>
+        </tr>
+
+        <tr>
+            <td>Email</td>
+            <td colspan="3">
+                <input type="email" placeholder="Enter your email" size="60">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Gender</td>
+            <td>
+                <input type="radio" name="g"> Male
+                <input type="radio" name="g"> Female
+            </td>
+
+            <td>Hobbies</td>
+            <td>
+                <input type="checkbox"> Music
+                <input type="checkbox"> Sports
+                <input type="checkbox"> Travel
+                <input type="checkbox"> Movies
+            </td>
+        </tr>
+
+        <tr>
+            <td>Source of Income</td>
+            <td>
+                <select>
+                    <option>Employed</option>
+                    <option>Unemployed</option>
+                </select>
+            </td>
+
+            <td>Income</td>
+            <td>
+                <input type="range" min="0" max="1000000">
+            </td>
+        </tr>
+
+        <tr>
+            <td>Upload Profile Picture</td>
+            <td><input type="file"></td>
+
+            <td>Age</td>
+            <td><input type="number" placeholder="Enter your age"></td>
+        </tr>
+
+        <tr>
+            <td>Bio</td>
+            <td colspan="3">
+                <textarea rows="4" cols="70" placeholder="Tell us about yourself"></textarea>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="4" align="right">
+                <input type="submit" value="Create">
+            </td>
+        </tr>
+
+    </table>
+</form>
+
+</body>
+</html>
