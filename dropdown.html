@@ -1,0 +1,30 @@
+<html>
+<head>
+<title>DropDown Menu Execution in HTML</title>
+<style>
+select {
+padding: 10px;
+width: 200px;
+font-size: 16px;
+border-radius: 8px;
+border: 2px solid #333;
+}
+</style>
+</head>
+<body>
+<p> Select one from the following options:</p>
+<select id="select1>
+<option value="free">Free</option>
+<option value="free">Free</option>
+<option value="basic">basic</option>
+<option value="premium">Premium</option>
+</select>
+<p id="result"></p>
+<script>
+function showSelection() {
+let selectedValue = document.getElementById("select1").value;
+document.getElementById("result").innerHTML = "You selected: " + selectedValue;
+}
+</script>
+</body>
+</html>
