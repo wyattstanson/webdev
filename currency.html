@@ -1,0 +1,95 @@
+
+<html>
+<head>
+<title>Live currency converter</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+.container {
+background: white;
+padding: 20px;
+border-radius: 10px;
+width: 320px;
+box-shadow: 0 0 10px rgba(0,0,0,0.2);
+text-align:"center";
+}
+h2{
+margin-bottom: 20px;
+}
+input, select, button{
+width: 100%;
+padding: 8px;
+margin: 8px 0;
+font-size: 16px;
+}
+button{
+background: #4CAF50;
+color: white;
+border: none;
+cursor: pointer;
+}
+button:hover{
+background: #45a049;
+}
+.result {
+margin-top: 15px;
+font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>Live Currency Container</h2>
+
+<input type="number" id="amount" placeholder="Enter Amount">
+
+<select id="fromCurrency">
+<option value="USD">USD</option>
+<option value="INR">INR</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
+<option value="JPY">JPY</option>
+</select>
+<select id="toCurrency">
+<option value="USD">USD</option>
+<option value="INR">INR</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
+<option value="JPY">JPY</option>
+</select>
+
+<button onclick="convertCurrency()">Convert</button>
+<div class="result" id="result"></div>
+</div>
+
+<script>
+async function convertCurrency() {
+let amount = document.getElementById("amount").value;
+let from = document.getElementById("fromCurrency").value;
+let to = document.getElementById("toCurrency").value;
+
+if (amount === "" || amount <= 0) {
+document.getElementById("result").innerText = "Enter valid amount";
+return;
+}
+try{
+let response = await fetch(`https://api.exchangerate.host/latest?base=${from}&symbols=${to}`
+
+);
+let data = await response.json();
+let rate = data.rates[to];
+let convertedAmount = amount * rate;
+document.getElementById("result").innerText = amount + " " + from + " = " + convertedAmount.toFixed(2) + " " + to;
+} catch (error) {
+document.getElementById("result").innerText = "Error fetching exchange rate.";
+}
+}
+</script>
+</body>
+</html>
